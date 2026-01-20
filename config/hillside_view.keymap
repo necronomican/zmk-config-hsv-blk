@@ -133,52 +133,6 @@
 
             label = "Tap/Hold";
         };
-
-        bsp_del: bsp_del {
-            compatible = "zmk,behavior-mod-morph";
-            label = "Backspace/Delete";
-            bindings = <&kp BACKSPACE>, <&kp DEL>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        scw: shift_capsword {
-            compatible = "zmk,behavior-tap-dance";
-            label = "SCW";
-            #binding-cells = <0>;
-            bindings = <&kp LSHIFT>, <&kp LSHFT>, <&caps_word>;
-        };
-
-        h_bt_clr: h_bt_clr {
-            compatible = "zmk,behavior-hold-tap";
-            label = "H_BT_CLR";
-            bindings = <&bt_clr>, <&none>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <1500>;
-            flavor = "tap-preferred";
-        };
-
-        h_bootloader: h_bootloader {
-            compatible = "zmk,behavior-hold-tap";
-            label = "H_BOOTLOADER";
-            bindings = <&bootloader>, <&none>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <700>;
-            flavor = "tap-preferred";
-        };
-
-        h_sys_reset: h_sys_reset {
-            compatible = "zmk,behavior-hold-tap";
-            label = "H_SYS_RESET";
-            bindings = <&sys_reset>, <&none>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <700>;
-            flavor = "tap-preferred";
-        };
     };
 
     macros {
@@ -196,11 +150,11 @@
         default_layer {
             display-name = "Default";
             bindings = <
-&kp ESC  &kp Q      &kp W     &kp E          &kp R         &kp T      &kp Y  &kp U      &kp I        &kp O     &kp P          &kp BACKSPACE
-&kp TAB  &kp A      &kp S     &kp D          &kp F         &kp G      &kp H  &kp J      &kp K        &kp L     &kp SEMICOLON  &kp SQT
-&scw     &kp Z      &kp X     &kp C          &kp V         &kp B      &kp N  &kp M      &kp COMMA    &kp DOT   &kp FSLH       &scw
-                              &kp BACKSPACE                                             &kp ENTER
-         &kp LCTRL  &kp LALT  &lq 2 SPACE    &kp LEFT_GUI                    &kp SPACE  &lq 1 SPACE  &kp RALT  &kp RCTRL
+&kp ESC  &kp Q      &kp W     &kp E            &kp R           &kp T      &kp Y  &kp U            &kp I        &kp O     &kp P          &kp BACKSPACE
+&kp TAB  &kp A      &kp S     &kp D            &kp F           &kp G      &kp H  &kp J            &kp K        &kp L     &kp SEMICOLON  &kp SQT
+&none    &kp Z      &kp X     &kp C            &kp V           &kp B      &kp N  &kp M            &kp COMMA    &kp DOT   &kp FSLH       &none
+                              &kp BACKSPACE                                                       &kp F8
+         &kp LCTRL  &kp LALT  &lq 1 BACKSPACE  &kp LEFT_SHIFT                    &kp RIGHT_SHIFT  &lq 2 SPACE  &kp RALT  &kp RCTRL
             >;
         };
 
@@ -229,11 +183,11 @@
         adj_layer {
             display-name = "Adjust";
             bindings = <
-&h_bootloader 0 0  &h_bt_clr 0 0  &none            &to 4         &none           &none             &none     &kp C_PP       &kp C_PREV   &kp C_NEXT  &kp PRINTSCREEN  &h_bootloader 0 0
-&h_sys_reset 0 0   &none          &kp PRINTSCREEN  &none         &studio_unlock  &out OUT_TOG      &kp HOME  &kp PAGE_DOWN  &kp PAGE_UP  &kp END     &none            &h_sys_reset 0 0
-&trans             &bt BT_SEL 0   &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4      &none     &none          &none        &none       &none            &trans
-                                                   &kp DELETE                                                               &trans
-                   &trans         &trans           &trans        &trans                                      &trans         &trans       &trans      &trans
+&none   &bt BT_CLR    &bt BT_CLR_ALL   &to 4         &none           &none             &none     &kp C_PP       &kp C_PREV   &kp C_NEXT  &kp PRINTSCREEN  &none
+&none   &none         &kp PRINTSCREEN  &none         &studio_unlock  &out OUT_TOG      &kp HOME  &kp PAGE_DOWN  &kp PAGE_UP  &kp END     &none            &none
+&trans  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4      &none     &none          &none        &none       &none            &trans
+                                       &kp DELETE                                                               &trans
+        &trans        &trans           &trans        &trans                                      &trans         &trans       &trans      &trans
             >;
 
             // F15 and F14 are brightness controls for macOS
