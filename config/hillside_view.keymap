@@ -87,7 +87,29 @@
         };
     };
 
-    combos { compatible = "zmk,combos"; };
+    combos {
+        compatible = "zmk,combos";
+
+        enter_combo {
+            bindings = <&kp ENTER>;
+            key-positions = <19 20 21>;
+        };
+
+        tab_combo {
+            bindings = <&kp TAB>;
+            key-positions = <14 15 16>;
+        };
+
+        esc_combo {
+            bindings = <&kp ESCAPE>;
+            key-positions = <2 3>;
+        };
+
+        prntsrc_combo {
+            bindings = <&kp PRINTSCREEN>;
+            key-positions = <7 8>;
+        };
+    };
 
     behaviors {
         lq: layer_toggle_quick {
