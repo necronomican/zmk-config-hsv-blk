@@ -4,7 +4,6 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/outputs.h>
 
 // Left bottom row pinky 2nd column
 
@@ -204,11 +203,11 @@
         adj_layer {
             display-name = "Adjust";
             bindings = <
-&none   &bt BT_CLR    &bt BT_CLR_ALL   &to 3         &none           &none             &none     &kp C_PP       &kp C_PREV   &kp C_NEXT  &kp PRINTSCREEN  &none
-&none   &none         &kp PRINTSCREEN  &none         &studio_unlock  &out OUT_TOG      &kp HOME  &kp PAGE_DOWN  &kp PAGE_UP  &kp END     &none            &none
-&trans  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4      &none     &none          &none        &none       &none            &trans
-                                       &kp DELETE                                                               &trans
-        &trans        &trans           &trans        &trans                                      &trans         &trans       &trans      &trans
+&none   &bt BT_CLR    &bt BT_CLR_ALL  &to 3         &bt BT_PRV    &bt BT_NXT        &none                 &kp C_PP              &kp C_PREV  &kp C_NEXT  &kp PRINTSCREEN  &none
+&none   &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp C_VOL_DN          &kp C_VOL_UP          &none       &kp END     &none            &none
+&trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none       &none       &none            &trans
+                                      &kp DELETE                                                                                &trans
+        &trans        &trans          &trans        &trans                                                &trans                &trans      &trans      &trans
             >;
 
             // F15 and F14 are brightness controls for macOS
