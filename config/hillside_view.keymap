@@ -82,7 +82,7 @@
         compatible = "zmk,conditional-layers";
 
         tri_layer {
-            if-layers = <2 1>;
+            if-layers = <1 2>;
             then-layer = <3>;
         };
     };
@@ -163,18 +163,7 @@
 &kp TAB  &kp A  &mt A LEFT_ALT   &mt D LCTRL     &mt F LEFT_GUI  &kp G      &kp H  &mt RGUI J  &mt K RCTRL      &mt L RIGHT_ALT  &mod_morph_sqt  &kp SQT
 &none    &kp Z  &kp X            &kp C           &kp V           &kp B      &kp N  &kp M       &kp COMMA        &kp DOT          &kp FSLH        &none
                                  &kp F8                                                        &kp F8
-         &mo 4  &lt 2 BACKSPACE  &kp LEFT_SHIFT  &tog 2                            &tog 1      &kp RIGHT_SHIFT  &lt 1 SPACE      &kp SQT
-            >;
-        };
-
-        nav_layer {
-            display-name = "NUM";
-            bindings = <
-&th TILDE GRAVE     &kp EXCL          &kp AT             &kp HASH        &kp DLLR         &kp PRCNT           &kp CARET  &kp AMPS  &kp ASTERISK  &kp LPAR   &kp RPAR   &th UNDERSCORE MINUS
-&th PIPE BACKSLASH  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &th PLUS EQUAL      &kp LEFT   &kp DOWN  &kp UP        &kp RIGHT  &kp COLON  &kp DQT
-&trans              &none             &kp MINUS          &kp PLUS        &kp EQUAL        &th MINUS PLUS      &none      &none     &kp LT        &kp GT     &kp QMARK  &trans
-                                                         &kp DEL                                                                   &trans
-                    &trans            &trans             &trans          &trans                                          &trans    &trans        &trans     &trans
+         &mo 4  &lt 1 BACKSPACE  &kp LEFT_SHIFT  &tog 1                            &tog 2      &kp RIGHT_SHIFT  &lt 2 SPACE      &kp SQT
             >;
         };
 
@@ -186,6 +175,17 @@
 &trans  &kp AMPERSAND    &kp ASTERISK  &kp GRAVE  &kp PERCENT    &kp LEFT_BRACE            &kp RIGHT_BRACE        &kp CARET         &kp COMMA   &kp PERIOD        &kp SLASH              &trans
                                        &trans                                                                                       &trans
         &trans           &trans        &trans     &trans                                                          &trans            &trans      &trans            &trans
+            >;
+        };
+
+        nav_layer {
+            display-name = "NAV";
+            bindings = <
+&trans              &trans  &kp LA(F2)        &kp HASH                 &kp LG(LS(UP_ARROW))  &kp LG(LS(DOWN_ARROW))      &kp PG_UP  &kp HOME  &kp UP_ARROW  &kp END    &kp END        &th UNDERSCORE MINUS
+&th PIPE BACKSLASH  &trans  &kp LS(LG(LEFT))  &kp LS(LG(RIGHT_ARROW))  &kp LC(LG(UP_ARROW))  &kp LG(LC(DOWN))            &kp PG_DN  &kp DOWN  &kp UP        &kp RIGHT  &none          &kp DQT
+&trans              &none   &none             &none                    &kp LA(LC(LEFT))      &kp LA(LC(RIGHT))           &none      &none     &none         &none      &kp LG(SLASH)  &trans
+                                              &trans                                                                                          &trans
+                    &trans  &trans            &trans                   &trans                                                       &trans    &trans        &trans     &trans
             >;
         };
 
