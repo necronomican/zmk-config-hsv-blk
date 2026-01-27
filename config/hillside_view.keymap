@@ -159,7 +159,7 @@
             display-name = "Default";
             bindings = <
 &kp ESC  &kp Q  &kp W            &kp E           &kp R           &kp T      &kp Y  &kp U          &kp I            &kp O            &kp P           &kp BACKSPACE
-&kp TAB  &kp A  &mt LEFT_ALT S   &mt LCTRL D     &mt LEFT_GUI K  &kp G      &kp H  &mt RGUI J     &mt RCTRL K      &mt RIGHT_ALT L  &mod_morph_sqt  &kp SQT
+&kp TAB  &kp A  &mt LEFT_ALT S   &mt LCTRL D     &mt LEFT_GUI F  &kp G      &kp H  &mt RGUI J     &mt RCTRL K      &mt RIGHT_ALT L  &mod_morph_sqt  &kp SQT
 &none    &kp Z  &kp X            &kp C           &kp V           &kp B      &kp N  &kp M          &kp COMMA        &kp DOT          &kp FSLH        &none
                                  &kp F8                                                           &kp F8
          &mo 3  &lt 2 BACKSPACE  &kp LEFT_SHIFT  &kp LS(LG(H))                     &kp LS(LG(L))  &kp RIGHT_SHIFT  &lt 1 SPACE      &lt 5 SQT
